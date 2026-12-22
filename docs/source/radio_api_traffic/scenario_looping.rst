@@ -65,8 +65,7 @@ This example batch file demonstrates the usage of the "Loopinfo" parameter:
                 "node_type": "competitor"
             }
         ],
-        "RFScenario": 8981,
-        "TrafficScenario": 95571
+        "RFScenario": 8981
     }
 
 References

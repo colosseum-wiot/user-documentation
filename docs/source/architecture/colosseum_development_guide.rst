@@ -244,4 +244,4 @@ This is a temporary storage drive. Users should take measures to save data (or t
 Traffic Generation
 ~~~~~~~~~~~~~~~~
 
-Should users want to test traffic input to their radio designs prior to when the Colosseum traffic generation system is online, they may use networking tools available within the container to generate basic IP traffic. For some recommendations on how to test network connectivity into your application, see :doc:`Traffic Generation </radio_api_traffic/traffic_generation>`.
+Colosseum does not provide a traffic generation system. Users who want to test traffic input to their radio designs can use networking tools within the container (e.g., iperf, mgen) to generate IP traffic.

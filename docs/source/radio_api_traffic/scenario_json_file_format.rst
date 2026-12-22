@@ -38,26 +38,3 @@ Below are some descriptions of the entries in the above example:
 
 .. note::
     If a scenario has 10 Nodes, the user MUST include ALL 10 nodes in the JSON format. Colosseum will not automatically configure remaining nodes left out of the JSON file.
-
-Traffic Scenario Node Map JSON File
----------------------------------
-
-JSON file format is used for configuring the node mapping for a traffic scenario request. Each user has the option to let Colosseum automatically configure the node mapping during a traffic scenario request. In the event a user wants to self configure the node mapping, see below for an example of the JSON structure: tg_test.json
-
-.. code-block:: json
-
-    {
-      "1":1,
-      "2":45,
-      "4":23
-    }
-
-The key (first column) of the JSON file is the node id in the scenario. The value (second column) of the JSON file is the SRN id. Omitted nodes will not be used in the scenario.
-
-In the above example traffic scenario node 1 will run on SRN 1, traffic scenario node 2 will run on SRN 45, traffic scenario node 4 will run on SRN 23, and traffic scenario node 3 will be omitted.
-
-To use this JSON file in the scenario request see the colosseum cli command below:
-
-.. code-block:: bash
-
-    $ colosseumcli tg start 1 -m tg_test.json

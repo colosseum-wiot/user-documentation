@@ -102,7 +102,7 @@ Hit ``Ctrl+c`` in both terminals to stop the ``uhd_tx_tone.sh`` and ``uhd_rx_fft
 
 **Optional:** Users can edit the ``uhd_tx_tone.sh`` file to change the center frequency, repeat **Step 5** and see the results.
 
-6. In both terminals, cd to ``~/interactive-scripts`` and execute the ``tap_setup.sh`` file to setup a tap interface for each of the SRNs (see :doc:`Traffic Generation </radio_api_traffic/traffic_generation>` for more information on routing traffic in Colosseum):
+6. In both terminals, cd to ``~/interactive-scripts`` and execute the ``tap_setup.sh`` file to setup a tap interface for each of the SRNs:
 
 .. code-block:: bash
 
@@ -166,49 +166,24 @@ From SRN-15:
 
 Hit ``Ctrl+c`` to stop the ping in both SRNs.
 
-10. From one of the terminals start a traffic scenario with the following command:
+10. To send more traffic over the RF link, run your own traffic tools inside the containers. Colosseum does not provide a traffic generator. For example, with iperf3 installed in both containers, start a server on SRN-15:
 
 .. code-block:: bash
 
-   colosseumcli tg start 10090
+   webinar-interactive-v1-srn15:~# iperf3 -s
 
-This will engage the Colosseum Traffic Generator TGEN (:doc:`Traffic Generation </radio_api_traffic/traffic_generation>`) and make the necessary connections between the TGEN and the reserved nodes based on the parameters set in the specific Traffic scenario (:doc:`Scenarios Summary Page </scenarios/index>`). In this practice we use the Test Scenario All Paths 0 db (1009). Users can check if the Traffic scenario is active and running by executing the following command:
-
-.. code-block:: bash
-
-   colosseumcli tg info
-
-.. figure:: /_static/resources/tutorial/interactive/tg_info.png
-   :width: 600px
-   :alt: TG Info
-   :align: center
-
-Now you can monitor the traffic flow on the tr0 interface of both SRNs by running the following command:
+Then start a client on SRN-13:
 
 .. code-block:: bash
 
-   tcpdump -i tr0
+   webinar-interactive-v1-srn13:~# iperf3 -c 192.168.115.1
 
-.. figure:: /_static/resources/tutorial/interactive/tcpdump.png
-   :width: 600px
-   :alt: TCP Dump
-   :align: center
+Hit ``Ctrl+c`` in all four terminals to stop the modem and iperf3.
 
-.. note::
-   It takes a few minutes (~5 mins) for the TGEN to start sending packets to each SRN, and if the SRN is set up appropriately, it will forward the packets to the other SRN through the RF channel emulator. A bidirectional send/receive flow of packets can be seen in the output of tcpdump command.
-
-.. figure:: /_static/resources/tutorial/interactive/tcpdump_2.png
-   :width: 600px
-   :alt: TCP Dump 2
-   :align: center
-
-Hit ``Ctrl+c`` in all four terminals to stop the modem and the tcpdump.
-
-This concludes the Colosseum interactive job practice. After you are done with you experiment, it is good practice to stop the Traffic and RF scenarios by running the following command from within one of the SRN containers:
+This concludes the Colosseum interactive job practice. After you are done with you experiment, it is good practice to stop the RF scenario by running the following command from within one of the SRN containers:
 
 .. code-block:: bash
 
-   colosseumcli tg stop
    colosseumcli rf stop
 
 Now you can safely exit your ssh connection from all terminals by executing and exit command:
