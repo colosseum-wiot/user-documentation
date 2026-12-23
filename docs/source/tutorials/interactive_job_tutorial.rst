@@ -166,7 +166,7 @@ From SRN-15:
 
 Hit ``Ctrl+c`` to stop the ping in both SRNs.
 
-10. To send more traffic over the RF link, run your own traffic tools inside the containers. Colosseum does not provide a traffic generator. For example, with iperf3 installed in both containers, start a server on SRN-15:
+10. To send more traffic over the RF link, run your own traffic tools inside the containers. Colosseum no longer provides a built-in traffic generation system. For example, with iperf3 installed in both containers, start a server on SRN-15:
 
 .. code-block:: bash
 
@@ -178,9 +178,9 @@ Then start a client on SRN-13:
 
    webinar-interactive-v1-srn13:~# iperf3 -c 192.168.115.1
 
-Hit ``Ctrl+c`` in all four terminals to stop the modem and iperf3.
+Hit ``Ctrl+c`` in all four terminals to stop the modem and the iperf3 server.
 
-This concludes the Colosseum interactive job practice. After you are done with you experiment, it is good practice to stop the RF scenario by running the following command from within one of the SRN containers:
+This concludes the Colosseum interactive job practice. After you are done with your experiment, it is good practice to stop the RF scenario by running the following command from within one of the SRN containers:
 
 .. code-block:: bash
 

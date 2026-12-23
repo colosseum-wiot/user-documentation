@@ -76,8 +76,8 @@ Each SRN will be mapped with an entry in the NodeData array defined as:
    * - TrafficNode_ID
      - Integer
      - Yes
-     - | Still required, although Colosseum no longer generates traffic: it is used to map this SRN to its RF node.
-       | Must be unique within the NodeData array (number the nodes 1 to NumSRNs).
+     - | Still required for compatibility, although Colosseum no longer generates traffic.
+       | Must be unique within the NodeData array; setting it to the same value as ``RFNode_ID`` is recommended.
    * - node_type
      - string
      - Yes

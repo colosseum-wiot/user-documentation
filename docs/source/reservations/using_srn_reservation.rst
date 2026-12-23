@@ -55,7 +55,7 @@ In batch mode operation, users will need to conform to the Radio Command and Con
 Traffic Generation
 ~~~~~~~~~~~~~~~
 
-Colosseum does not provide traffic generation. Users who need IP traffic can run their own traffic tools (e.g., iperf, mgen) inside their containers.
+Colosseum no longer provides a built-in traffic generation system. Users who need IP traffic over their radio network can run their own traffic tools (e.g., iperf, mgen) inside their containers.
 
 Prior to Session Tear-Down
 ------------------------
