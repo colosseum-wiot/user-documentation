@@ -26,8 +26,6 @@ In some rare cases, the USRP in your SRN suddenly disappears without warning (uh
 
 Do not execute 'colosseumcli rf stop' and 'start' commands immediately back to back (e.g., 'rf stop' then 'rf start' within 1 second). Give it >15 seconds, and the probability of anomalous behavior is significantly reduced.
 
-Do not execute 'colosseumcli tg stop' and 'start' commands immediately back to back (e.g., 'tg stop' then '! tg start' within 1 second). Give it >120 seconds, and the probability of anomalous behavior is significantly reduced.
-
 Website slow or down
 ----------------
 
@@ -53,37 +51,6 @@ Users may also need to add the private key to the SSH agent by the following com
 
    eval "$(ssh-agent -s)"
    ssh-add ~/.ssh/id_rsa
-
-Not Getting MGEN Traffic / ColosseumCLI tg Error 500 and 409
-------------------------------------------------------------
-
-In interactive sessions competitors may have trouble starting or stopping tgen/tr0 traffic, specifically:
-
-.. code-block:: bash
-
-   root@teamname-srnX:~/name# colosseumcli tg info
-   +-------------+--------+
-   | Field       | Value  |
-   +-------------+--------+
-   | Scenario id | 12692  |
-   | Status      | ACTIVE |
-   
-   root@teamname-srnX:~/name# colosseumcli tg stop
-   Traffic Stop Failed Code: 500
-   
-   root@teamname-srnX:~/name# colosseumcli tg start 12692
-   Colosseum failed to start traffic scenario: 12692
-   HTTP POST Failed: 409
-
-"tg info" status shows "ACTIVE", but...
-- when you try "tg stop", you get a 500 Error code.
-- when you try "tg start", you get a 409 Error code.
-
-This is often caused by issuing "tg stop" and "tg start" commands within seconds apart. To prevent this from happening, we strongly urge you wait 30 seconds in-between "tg stop" and "tg start" calls.
-
-This can also happen if you issue multiple "tg start" commands back-to-back by accident.
-
-**Workaround**: Unfortunately, this reservation's traffic system is now unusable and there is no way of resetting it. Please contact the Help Desk with your reservation ID and they will refund the tokens for the unused portion of the reservation.
 
 Creating snapshots with the same name of an existing image can cause an SRN error
 ---------------------------------------------------------------------------------

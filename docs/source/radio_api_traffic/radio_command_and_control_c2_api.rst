@@ -232,7 +232,7 @@ The fields of each traffic goal in the list of goals in the mandated_outcomes.js
    * - flow_uid
      - integer
      - N/A
-     - The Flow Unique Identifier (Flow UID) is an integer than can be used to map between the individual objectives in mandated_outcomes. By policy, flow_uid will be used for both the flow_id and destination port number for all MGEN flows.
+     - The Flow Unique Identifier (Flow UID) is an integer than can be used to map between the individual objectives in mandated_outcomes.
    * - goal_set
      - string
      - N/A
@@ -270,11 +270,6 @@ The fields of each traffic goal in the list of goals in the mandated_outcomes.js
      - integer
      - bytes
      - The size of the file to be transferred, in bytes.
-
-Mapping Mandated Outcomes to Packets
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-As mentioned in the table above, the flow_uid field should be used to map individual mandated outcome goals to traffic generator packets. By convention, MGEN files will use the flow_uid field as both the flow_id and the destination port number for traffic within a CIRN. Destination port numbers will be unique within a single CIRN. To find the mandated outcome for a packet, users will need to read the destination port number from the packet header and reference that against the flow_uids in thier Mandated Outcome list.
 
 Mandated Outcome Update Procedure
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

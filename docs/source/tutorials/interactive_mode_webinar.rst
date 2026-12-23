@@ -36,3 +36,6 @@ This tutorial is aimed at new users who are using, or are going to use Colosseum
 * `1:04:47 <https://youtu.be/LBjSfrsdx2k?t=3887>`_ - Accessing Log Files at End of Reservation Through File-Proxy Server
 * `1:14:14 <https://youtu.be/LBjSfrsdx2k?t=4454>`_ - Transferring/Copying File from File-Proxy to SRN and from SRN to File-Proxy
 * `1:19:42 <https://youtu.be/LBjSfrsdx2k?t=4782>`_ - Conclusions
+
+.. note::
+   The traffic generation shown at 1:00:13 has been retired. See :doc:`First Time Users: Running a Basic Interactive Job </tutorials/interactive_job_tutorial>` for an iperf3 example.

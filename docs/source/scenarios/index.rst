@@ -14,7 +14,7 @@ Colosseum's scenarios are characterized by:
 * **Duration**: Length of the scenario in seconds
 * **Noise Power BW**: Bandwidth over which noise power is calculated
 * **Usable BW**: Bandwidth available for transmissions
-* **Traffic ID**: Associated traffic scenario ID (if applicable)
+* **Traffic ID**: Traffic scenario ID formerly associated with the scenario (if applicable). Colosseum no longer generates traffic, so this value is no longer used.
 * **Center Frequency**: Default center frequency for the scenario
 * **Number of Nodes**: Maximum number of nodes supported in the scenario
 

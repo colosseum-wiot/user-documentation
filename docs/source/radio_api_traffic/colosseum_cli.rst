@@ -1,7 +1,7 @@
 Colosseum CLI
 =============
 
-The ColosseumCLI is a command-line module to be installed in a user's container. The ColosseumCLI gives the users the ability to configure and control Colosseum resources (ex., traffic, RF, GPS, etc) during an interactive reservation. Note the ColosseumCLI is disabled during a batch reservation.
+The ColosseumCLI is a command-line module to be installed in a user's container. The ColosseumCLI gives the users the ability to configure and control Colosseum resources (ex., RF, GPS, etc) during an interactive reservation. Note the ColosseumCLI is disabled during a batch reservation.
 
 Installing/Updating ColosseumCLI to v19.0.0
 ------------------------------------------
@@ -92,57 +92,6 @@ Get the radio map for the current/last RF scenario:
 .. code-block:: bash
 
    $ colosseumcli rf radiomap
-
-Traffic Scenario Control Process
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The *tr* family of commands allows the user to query, start, and stop Traffic scenarios for the current reservation. To see a detailed description of all Traffic scenarios and their respective scenario IDs, see :doc:`Scenarios </scenarios/index>`.
-
-Get a list a of available traffic scenarios:
-
-.. code-block:: bash
-
-   $ colosseumcli tg scenario list
-
-Start a traffic scenario:
-
-.. code-block:: bash
-
-   $ colosseumcli tg start <trafid> [-m <nodemap>]
-
-
-- ``<trafid>`` is a 5-digit ID from "tg scenario list".
-- In interactive mode, all traffic starts 120 seconds after "tg start". So for example, if the mgn file specifies a start of 15.0, then traffic won't begin until 135 seconds after the user does "tg start."
-- optional: ``-m <nodemap>`` is a JSON-formatted file that specifies a custom SRN-to-ScenarioNode mapping.
-
-   - A description of the JSON format can be found on :doc:`Scenario JSON File Format </radio_api_traffic/scenario_json_file_format>`.
-   - If not provided, the Colosseum will automatically create a mapping based on the following rules:
-
-      - There will be one to one mapping of SRN IDs to Scenario Nodes.
-      - The mapping starts by mapping the lowest SRN ID to the lowest Scenario Node number.
-      - The mapping will sequentially progress from there until the number of nodes in the scenario is exhausted. If there are less SRNs allocated than number of nodes in the scenario, the higher unmapped nodes in the scenario will be disregarded by the traffic generator.
-      - If there are more SRNs than nodes in the scenario, SRNs with higher IDs will not be mapped into the traffic scenario.
-      - Colosseum will not assign SRNs to omitted nodes in the node map.
-
-Stop a traffic scenario:
-
-.. code-block:: bash
-
-   $ colosseumcli tg stop
-
-- The stop command is processed immediately, but the traffic generator may take up to 15 seconds before it truly stops. Therefore, it is good practice to run "tg info" after every "tg stop" to ensure the traffic generators are in a stop state.
-
-Get current/last traffic scenario state:
-
-.. code-block:: bash
-
-   $ colosseumcli tg info
-
-Get the traffic node map for the current/last traffic scenario:
-
-.. code-block:: bash
-
-   $ colosseumcli tg nodemap
 
 USRP Control Process
 ~~~~~~~~~~~~~~~~~~

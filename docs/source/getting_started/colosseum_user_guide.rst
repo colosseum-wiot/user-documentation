@@ -124,9 +124,7 @@ In batch mode operation, users will need to conform to the Radio Command and Con
 Traffic Generation
 ^^^^^^^^^^^^^^^
 
-The Colosseum includes a traffic generation system that provides traffic to the user radio design through the traffic network interface. It is up to the users to direct traffic arriving on the traffic interface (tr0) to their radio interface.
-
-For a more detailed description of the traffic system, see :doc:`Traffic Generation </radio_api_traffic/traffic_generation>`.
+Colosseum no longer provides a built-in traffic generation system. Users who need IP traffic over their radio network can run their own traffic tools (e.g., iperf, mgen) inside their containers.
 
 Prior to Session Tear-Down
 ------------------------
@@ -145,7 +143,7 @@ Copy files to Network Storage
 
 Users can copy files to their attached network storage directories, which are mounted within the containers at ``/share/nas/<teamname>/``. Users should allow enough time before the end of their reservation for any file copy operations to complete.
 
-During both batch and interactive reservations, users will have access to a logging directory within a container which will be automatically copied to their teams' shared directories. Any files written to this directory, along with traffic logs and collaboration server logs, will be copied at the end of a reservation.
+During both batch and interactive reservations, users will have access to a logging directory within a container which will be automatically copied to their teams' shared directories. Any files written to this directory, along with collaboration server logs, will be copied at the end of a reservation.
 
 This page provides information on how to make use of logging as well as the structure of those directories.
 
@@ -181,5 +179,3 @@ Within that folder, users can find the following subfolders:
    * - ``--srn-<id>/``
      - | Folder with contents of /logs/ for each SRN in the reservation
        | One per SRN
-   * - ``traffic_logs/``
-     - Folder with MGEN logs from the traffic scenario that was executed during the reservation.

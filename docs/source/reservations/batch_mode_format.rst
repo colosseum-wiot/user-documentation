@@ -34,8 +34,8 @@ The file format will be a json file with the following parameters:
      - The RF Scenario number to be run. Must be a valid value. :doc:`Scenarios Summary List </scenarios/index>`
    * - TrafficScenario
      - integer
-     - Yes
-     - The Traffic Scenario to be run. Must be a valid value. :doc:`Scenarios Summary List </scenarios/index>`
+     - No
+     - Ignored. Colosseum no longer generates traffic, so this field may be omitted. Batch files that still include it are accepted.
    * - NodeData
      - array(batch_srn_map)
      - Yes
@@ -76,8 +76,8 @@ Each SRN will be mapped with an entry in the NodeData array defined as:
    * - TrafficNode_ID
      - Integer
      - Yes
-     - | Which node in the traffic scenario this SRN should be mapped to (if the RF and traffic scenarios are linked, this value is ignored)
-       | Must be uniquely numbered 1 to min(NumSRNs,NumTrafficNodes), where NumTrafficNodes is defined in the Traffic Scenario.
+     - | Still required for compatibility, although Colosseum no longer generates traffic.
+       | Must be unique within the NodeData array; setting it to the same value as ``RFNode_ID`` is recommended.
    * - node_type
      - string
      - Yes
@@ -93,7 +93,6 @@ This example batch file would map the first SRN to be the gateway node with a sp
      "BatchName": "My Test Batch",
      "Duration": 300,
      "RFScenario": 6742,
-     "TrafficScenario": 1,
      "NodeData": [
        {
          "RFNode_ID"       : 1,
@@ -154,14 +153,14 @@ Batch Mode Steps
 5. Colosseum begins the batch job, which includes the following steps:
 
    a. The specified containers are loaded on the SRNs, and the colosseum.ini file is copied into the container. If specified, the radio configuration is pre-loaded into the container. For information on this, see :doc:`Radio Command and Control (C2) API </radio_api_traffic/radio_command_and_control_c2_api>`.
-   b. Any scripts written by the user to execute on initialization are executed. Users are encouraged to consider making use of upstart (Reference 1) or sysvinit (Reference 2) to execute scripts at startup. This can be used to start the radio application, any supporting applications, and connect the traffic network interface to the radio application. Some useful tips to consider:
+   b. Any scripts written by the user to execute on initialization are executed. Users are encouraged to consider making use of upstart (Reference 1) or sysvinit (Reference 2) to execute scripts at startup. This can be used to start the radio application and any supporting applications. Some useful tips to consider:
 
       * **Tip**: By placing an upstart script in /etc/init/, you can automatically execute your radio application on start. See Reference 1 and the existing scripts in /etc/init/ for examples.
       * **Tip**: Within your upstart script, console logging can be used to log stdout and stderr. You can change the logging directory to /logs/ so they are automatically saved at the end of the batch job.
 
    c. After boot, the SRN controller periodically calls the status.sh RadioAPI script to check the state of each container radio to check for the READY state.
    d. When the radio container is ready to begin the scenario, it needs to ensure that the status.sh script returns the READY state. Five minutes after container boot, the SRN controller calls the start.sh RadioAPI script regardless of whether or not the container radio is in the READY state.
-   e. Once start.sh has been called, the M-CHEM and traffic systems begin executing the scenario. At this point, radios will be able to communicate over the M-CHEM. The radio container needs to ensure that the status.sh script now returns ACTIVE.
+   e. Once start.sh has been called, the M-CHEM begins executing the scenario. At this point, radios will be able to communicate over the M-CHEM. The radio container needs to ensure that the status.sh script now returns ACTIVE.
    f. When the scenario is completed, the stop.sh Radio API script is called to indicate to the container to begin preparing for teardown of the container. Users may wish to use this to begin copying files to the /logs/ directory which will be made available to the users on their team network storage directory after the batch job ends. The radio container needs to ensure that the status.sh script now returns STOPPING.
    g. When the radio application has ended, the radio container needs to ensure that the status.sh script now returns FINISHED.
    h. Two minutes after stop.sh is called, the container deallocates, regardless of whether or not the container radio is in the FINISHED state.
@@ -179,7 +178,6 @@ Below is an example of the batch mode timeline for a batch mode reservation whic
 
    * Did all the containers' status.sh report a 'ready' state? 
    * Did the RF subsystem report ready? (Colosseum internal readiness check)
-   * Did the Traffic subsystem report ready? (Colosseum internal readiness check)
 
 * **5:00 - 8:00** - 3 minutes for Colosseum scenario preparation
 * **8:00** - Scenario Starts
